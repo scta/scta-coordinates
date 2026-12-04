@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>Transkribus</Creator>
+    <Created>2023-06-25T14:04:39.656+02:00</Created>
+    <LastChange>2023-07-11T18:26:36.330+02:00</LastChange>
+  </Metadata>
+  <Page imageFilename="00512.jpg" imageWidth="2833" imageHeight="4245">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1692455889318" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="tr_1"/>
+        <RegionRefIndexed index="1" regionRef="tr_2"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="tr_1" custom="readingOrder {index:0;}">
+      <Coords points="346,679 346,833 528,833 528,679"/>
+      <TextLine id="tr_1_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="346,829 372,831 398,832 424,832 450,832 476,832 502,833 528,832 528,682 502,683 476,682 450,682 424,682 398,682 372,681 346,679"/>
+        <Baseline points="346,779 372,781 398,782 424,782 450,782 476,782 502,783 528,782"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="tr_2" custom="readingOrder {index:1;}">
+      <Coords points="1197,750 1197,915 1331,915 1331,750"/>
+      <TextLine id="tr_2_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="1197,900 1223,904 1250,907 1277,908 1304,911 1331,915 1331,765 1304,761 1277,758 1250,757 1223,754 1197,750"/>
+        <Baseline points="1197,850 1223,854 1250,857 1277,858 1304,861 1331,865"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

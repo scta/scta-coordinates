@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.6.7
+Transkribus</Creator>
+    <Created>2021-09-22T13:39:20.051+02:00</Created>
+    <LastChange>2021-09-22T15:28:52.919+02:00</LastChange>
+  </Metadata>
+  <Page imageFilename="0.jpg" imageWidth="2954" imageHeight="3473">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1674069270142" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="r1"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="r1" custom="readingOrder {index:0;}">
+      <Coords points="30,3124 30,3443 204,3443 204,3124"/>
+      <TextLine id="r1l1" custom="readingOrder {index:0;}">
+        <Coords points="65,3214 93,3214 121,3209 149,3202 177,3194 177,3124 149,3132 121,3139 93,3144 65,3144"/>
+        <Baseline points="65,3191 93,3191 121,3186 149,3179 177,3171"/>
+      </TextLine>
+      <TextLine id="r1l2" custom="readingOrder {index:1;}">
+        <Coords points="30,3326 59,3320 88,3312 117,3306 146,3300 175,3293 204,3287 204,3217 175,3223 146,3230 117,3236 88,3242 59,3250 30,3256"/>
+        <Baseline points="30,3303 59,3297 88,3289 117,3283 146,3277 175,3270 204,3264"/>
+      </TextLine>
+      <TextLine id="r1l3" custom="readingOrder {index:2;}">
+        <Coords points="168,3392 195,3389 195,3319 168,3322"/>
+        <Baseline points="168,3369 195,3366"/>
+      </TextLine>
+      <TextLine id="r1l4" custom="readingOrder {index:3;}">
+        <Coords points="33,3443 75,3422 75,3352 33,3373"/>
+        <Baseline points="33,3420 75,3399"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

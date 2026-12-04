@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>Transkribus</Creator>
+    <Created>2024-08-27T07:23:01.166-04:00</Created>
+    <LastChange>2024-08-27T15:55:00.364+02:00</LastChange>
+  </Metadata>
+  <Page imageFilename="1v.jpg" imageWidth="1707" imageHeight="2278">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1724811057965" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="tr_1"/>
+        <RegionRefIndexed index="1" regionRef="tr_2"/>
+        <RegionRefIndexed index="2" regionRef="tr_3"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="tr_1" custom="readingOrder {index:0;}">
+      <Coords points="164,2108 164,2277 854,2277 854,2108"/>
+      <TextLine id="tr_1_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="164,2258 198,2259 233,2265 267,2267 302,2269 336,2271 371,2272 405,2272 440,2276 474,2277 509,2277 543,2277 578,2277 612,2277 647,2277 681,2277 716,2277 750,2277 785,2277 819,2277 854,2277 854,2136 819,2138 785,2138 750,2137 716,2135 681,2134 647,2134 612,2136 578,2134 543,2131 509,2128 474,2128 440,2126 405,2122 371,2122 336,2121 302,2119 267,2117 233,2115 198,2109 164,2108"/>
+        <Baseline points="164,2208 198,2209 233,2215 267,2217 302,2219 336,2221 371,2222 405,2222 440,2226 474,2228 509,2228 543,2231 578,2234 612,2236 647,2234 681,2234 716,2235 750,2237 785,2238 819,2238 854,2236"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="tr_2" custom="readingOrder {index:1;}">
+      <Coords points="934,2134 934,2277 1082,2277 1082,2134"/>
+      <TextLine id="tr_2_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="934,2277 963,2277 993,2277 1022,2277 1052,2277 1082,2277 1082,2136 1052,2142 1022,2140 993,2138 963,2138 934,2134"/>
+        <Baseline points="934,2234 963,2238 993,2238 1022,2240 1052,2242 1082,2236"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="tr_3" custom="readingOrder {index:2;}">
+      <Coords points="1120,1127 1120,1288 1584,1288 1584,1127"/>
+      <TextLine id="tr_3_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="1120,1282 1145,1282 1171,1283 1197,1283 1223,1281 1248,1280 1274,1280 1300,1278 1326,1278 1352,1277 1377,1278 1403,1282 1429,1285 1455,1286 1480,1286 1506,1288 1532,1287 1558,1286 1584,1282 1584,1132 1558,1136 1532,1137 1506,1138 1480,1136 1455,1136 1429,1135 1403,1132 1377,1128 1352,1127 1326,1128 1300,1128 1274,1130 1248,1130 1223,1131 1197,1133 1171,1133 1145,1132 1120,1132"/>
+        <Baseline points="1120,1232 1145,1232 1171,1233 1197,1233 1223,1231 1248,1230 1274,1230 1300,1228 1326,1228 1352,1227 1377,1228 1403,1232 1429,1235 1455,1236 1480,1236 1506,1238 1532,1237 1558,1236 1584,1232"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

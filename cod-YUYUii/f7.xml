@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.6.6
+Transkribus</Creator>
+    <Created>2020-01-19T19:14:53.372-05:00</Created>
+    <LastChange>2021-01-03T20:37:31.607+01:00</LastChange>
+  </Metadata>
+  <Page imageFilename="Henricus_a_Segusio_cardinalis_Hostiensis-0007.jpg" imageWidth="3811" imageHeight="4453">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1714655955335" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="r1"/>
+        <RegionRefIndexed index="1" regionRef="r2"/>
+        <RegionRefIndexed index="2" regionRef="r3"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="r1" custom="readingOrder {index:0;}">
+      <Coords points="783,820 783,995 1011,995 1011,820"/>
+      <TextLine id="r1l1" custom="readingOrder {index:0;}">
+        <Coords points="783,995 808,990 833,986 859,979 884,974 909,971 935,970 960,971 985,975 1011,982 1011,832 985,825 960,821 935,820 909,821 884,824 859,829 833,836 808,840 783,845"/>
+        <Baseline points="783,945 808,940 833,936 859,929 884,924 909,921 935,920 960,921 985,925 1011,932"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="r2" custom="readingOrder {index:1;}">
+      <Coords points="1139,898 1139,1051 1154,1051 1154,898"/>
+      <TextLine id="r2l1" custom="readingOrder {index:0;}">
+        <Coords points="1139,1048 1154,1051 1154,901 1139,898"/>
+        <Baseline points="1139,998 1154,1001"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="r3" custom="readingOrder {index:2;}">
+      <Coords points="1136,0 1136,104 1167,104 1167,0"/>
+      <TextLine id="r3l1" custom="readingOrder {index:0;}">
+        <Coords points="1136,97 1167,104 1167,0 1136,0"/>
+        <Baseline points="1136,47 1167,54"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

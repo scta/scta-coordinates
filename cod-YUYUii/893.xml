@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>prov=READ-COOP:name=PyLaia@TranskribusPlatform:version=2.12.1:model_id=37855:lm=none:date=01_04_2024_21:24</Creator>
+    <Created>2020-01-19T19:15:17.293-05:00</Created>
+    <LastChange>2024-04-01T21:24:08.498+02:00</LastChange>
+  </Metadata>
+  <Page imageFilename="Henricus_a_Segusio_cardinalis_Hostiensis-0910.jpg" imageWidth="2511" imageHeight="4101">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1714656036945" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="tr_1"/>
+        <RegionRefIndexed index="1" regionRef="tr_2"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="tr_1" custom="readingOrder {index:0;}">
+      <Coords points="1799,3920 1799,4073 1898,4073 1898,3920"/>
+      <TextLine id="tr_1_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="1788,4034 1854,4036 1862,4044 1896,4036 1896,3976 1848,3980 1834,3974 1806,3982 1788,3980"/>
+        <Baseline points="1799,4023 1832,4021 1865,4020 1898,4023"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="tr_2" custom="readingOrder {index:1;}">
+      <Coords points="2379,1630 2379,1793 2459,1793 2459,1630"/>
+      <TextLine id="tr_2_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="2368,1734 2384,1732 2388,1736 2404,1736 2434,1758 2444,1756 2446,1750 2456,1750 2442,1666 2394,1662 2356,1670"/>
+        <Baseline points="2379,1730 2405,1737 2432,1743 2459,1743"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

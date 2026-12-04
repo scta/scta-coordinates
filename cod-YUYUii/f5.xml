@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.6.6
+Transkribus</Creator>
+    <Created>2020-01-19T19:14:53.291-05:00</Created>
+    <LastChange>2021-01-03T20:37:21.401+01:00</LastChange>
+  </Metadata>
+  <Page imageFilename="Henricus_a_Segusio_cardinalis_Hostiensis-0005.jpg" imageWidth="3833" imageHeight="4361">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1714655955237" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="r1"/>
+        <RegionRefIndexed index="1" regionRef="r2"/>
+        <RegionRefIndexed index="2" regionRef="r3"/>
+        <RegionRefIndexed index="3" regionRef="r4"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="r1" custom="readingOrder {index:0;}">
+      <Coords points="908,789 908,952 1031,952 1031,789"/>
+      <TextLine id="r1l1" custom="readingOrder {index:0;}">
+        <Coords points="908,952 938,947 969,943 1000,939 1031,940 1031,790 1000,789 969,793 938,797 908,802"/>
+        <Baseline points="908,902 938,897 969,893 1000,889 1031,890"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="r2" custom="readingOrder {index:1;}">
+      <Coords points="1391,4027 1391,4180 1406,4180 1406,4027"/>
+      <TextLine id="r2l1" custom="readingOrder {index:0;}">
+        <Coords points="1391,4177 1406,4180 1406,4030 1391,4027"/>
+        <Baseline points="1391,4127 1406,4130"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="r3" custom="readingOrder {index:2;}">
+      <Coords points="1188,0 1188,109 1922,109 1922,0"/>
+      <TextLine id="r3l1" custom="readingOrder {index:0;}">
+        <Coords points="1188,82 1224,85 1261,86 1298,89 1334,91 1371,92 1408,95 1444,98 1481,99 1518,102 1555,104 1591,105 1628,106 1665,107 1701,107 1738,109 1775,107 1811,107 1848,106 1885,104 1922,101 1922,0 1885,0 1848,0 1811,0 1775,0 1738,0 1701,0 1665,0 1628,0 1591,0 1555,0 1518,0 1481,0 1444,0 1408,0 1371,0 1334,0 1298,0 1261,0 1224,0 1188,0"/>
+        <Baseline points="1188,32 1224,35 1261,36 1298,39 1334,41 1371,42 1408,45 1444,48 1481,49 1518,52 1555,54 1591,55 1628,56 1665,57 1701,57 1738,59 1775,57 1811,57 1848,56 1885,54 1922,51"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="r4" custom="readingOrder {index:3;}">
+      <Coords points="2361,0 2361,130 3825,130 3825,0"/>
+      <TextLine id="r4l1" custom="readingOrder {index:0;}">
+        <Coords points="2463,10 2492,16 2521,16 2550,14 2580,19 2580,0 2550,0 2521,0 2492,0 2463,0"/>
+        <Baseline points="2463,0 2492,6 2521,6 2550,4 2580,9"/>
+      </TextLine>
+      <TextLine id="r4l2" custom="readingOrder {index:1;}">
+        <Coords points="2817,52 2852,48 2852,18 2817,22"/>
+        <Baseline points="2817,42 2852,38"/>
+      </TextLine>
+      <TextLine id="r4l3" custom="readingOrder {index:2;}">
+        <Coords points="3107,49 3132,48 3157,52 3182,57 3207,60 3207,30 3182,27 3157,22 3132,18 3107,19"/>
+        <Baseline points="3107,39 3132,38 3157,42 3182,47 3207,50"/>
+      </TextLine>
+      <TextLine id="r4l4" custom="readingOrder {index:3;}">
+        <Coords points="3671,84 3704,84 3704,54 3671,54"/>
+        <Baseline points="3671,74 3704,74"/>
+      </TextLine>
+      <TextLine id="r4l5" custom="readingOrder {index:4;}">
+        <Coords points="2361,64 2434,72 2507,76 2580,81 2653,82 2727,85 2800,87 2873,87 2946,88 3019,88 3093,88 3166,89 3239,90 3312,91 3385,94 3459,96 3532,100 3605,106 3678,112 3751,120 3825,130 3825,100 3751,90 3678,82 3605,76 3532,70 3459,66 3385,64 3312,61 3239,60 3166,59 3093,58 3019,58 2946,58 2873,57 2800,57 2727,55 2653,52 2580,51 2507,46 2434,42 2361,34"/>
+        <Baseline points="2361,54 2434,62 2507,66 2580,71 2653,72 2727,75 2800,77 2873,77 2946,78 3019,78 3093,78 3166,79 3239,80 3312,81 3385,84 3459,86 3532,90 3605,96 3678,102 3751,110 3825,120"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>prov=READ-COOP:name=PyLaia@TranskribusPlatform:version=2.12.1:model_id=37855:lm=none:date=01_04_2024_21:24</Creator>
+    <Created>2020-01-19T19:15:17.318-05:00</Created>
+    <LastChange>2024-04-01T21:24:08.625+02:00</LastChange>
+  </Metadata>
+  <Page imageFilename="Henricus_a_Segusio_cardinalis_Hostiensis-0911.jpg" imageWidth="2737" imageHeight="4471">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1714656036965" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="tr_1"/>
+        <RegionRefIndexed index="1" regionRef="tr_2"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="tr_1" custom="readingOrder {index:0;}">
+      <Coords points="1695,3471 1695,3719 2062,3719 2062,3471"/>
+      <TextLine id="tr_1_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="1684,3546 1988,3546 1988,3420 1684,3424"/>
+        <Baseline points="1695,3545 1722,3543 1749,3541 1776,3540 1803,3540 1830,3542 1857,3540 1884,3540 1911,3544 1938,3545 1965,3545 1993,3545"/>
+      </TextLine>
+      <TextLine id="tr_1_tl_2" custom="readingOrder {index:1;}">
+        <Coords points="1964,3684 2058,3686 2062,3564 1968,3560"/>
+        <Baseline points="1975,3683 2004,3685 2033,3684 2062,3680"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="tr_2" custom="readingOrder {index:1;}">
+      <Coords points="2119,3436 2119,3586 2208,3586 2208,3436"/>
+      <TextLine id="tr_2_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="2108,3538 2206,3538 2206,3420 2108,3420"/>
+        <Baseline points="2119,3536 2148,3536 2178,3536 2208,3536"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>
