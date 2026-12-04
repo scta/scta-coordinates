@@ -31,8 +31,9 @@ without changing any geometry:
   with no regions) is removed, and so is a group or <ReadingOrder> left empty.
 
 A TextLine with an empty Coords (points="", no outline) is kept as it is: it
-still counts in the line numbering, and the file stays invalid until someone
-draws its outline.
+is usually a stray line that the TEI generated from the page also has an <lb>
+for (marked <!-- line coord error -->), and both are fixed together later, so
+it still counts in the line numbering. check.py reports it as a warning.
 
 The page id (the file name) is kept exactly: it is the surface id in the
 codex's CDF (scta-codices) and the TEI's <pb n> (folio 6r here, 6-r in the TEI).

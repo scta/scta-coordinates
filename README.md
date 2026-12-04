@@ -39,6 +39,12 @@ in region order, image regions (`custom` containing `image`) left out. There are
 two (no `@facs`). The SCTA API joins them every night and reports every page where the line counts
 disagree, which means a data error to fix, in the TEI or here.
 
+A `TextLine` with an empty outline (`<Coords points=""/>`) is a stray line from segmentation. The TEI
+generated from the page file has an `<lb>` for it too (often marked `<!-- line coord error -->`), so it
+stays, and counts, until it is removed in both places at the same time; removing it from one alone would
+shift every later line of the page. It has no box in the API, and `scripts/check.py` reports it as a
+warning, not a problem (the PAGE schema wants an outline, so the file is validated with a placeholder).
+
 ## Fixing a coordinate
 
 Open a pull request that changes the page file. CI (`scripts/check.py`) checks every file: well-formed
