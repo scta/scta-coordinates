@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>Transkribus</Creator>
+    <Created>2023-05-12T13:23:07.447+02:00</Created>
+    <LastChange>2023-05-12T13:46:30.479+02:00</LastChange>
+  </Metadata>
+  <Page imageFilename="00469.jpg" imageWidth="951" imageHeight="2626">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1684630706542" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="tr_1"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="tr_1" custom="readingOrder {index:0;}">
+      <Coords points="605,2550 651,2550 651,2612 605,2612"/>
+      <TextLine id="tr_1_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="605,2557 629,2555 651,2557 651,2607 629,2605 605,2607"/>
+        <Baseline points="605,2602 629,2600 651,2602"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

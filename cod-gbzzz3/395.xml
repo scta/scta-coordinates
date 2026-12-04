@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.6.7
+Transkribus</Creator>
+    <Created>2022-01-16T00:37:55.302+01:00</Created>
+    <LastChange>2022-01-16T03:14:51.052+01:00</LastChange>
+  </Metadata>
+  <Page imageFilename="426.jpg" imageWidth="1743" imageHeight="2392">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1646930478549" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="r1"/>
+        <RegionRefIndexed index="1" regionRef="r2"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="r1" custom="readingOrder {index:0;}">
+      <Coords points="605,1270 605,1434 661,1434 661,1270"/>
+      <TextLine id="r1l1" custom="readingOrder {index:0;}">
+        <Coords points="605,1420 633,1427 661,1434 661,1284 633,1277 605,1270"/>
+        <Baseline points="605,1370 633,1377 661,1384"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="r2" custom="readingOrder {index:1;}">
+      <Coords points="698,1214 698,1526 1092,1526 1092,1214"/>
+      <TextLine id="r2l1" custom="readingOrder {index:0;}">
+        <Coords points="1063,1244 1085,1248 1085,1218 1063,1214"/>
+        <Baseline points="1063,1234 1085,1238"/>
+      </TextLine>
+      <TextLine id="r2l2" custom="readingOrder {index:1;}">
+        <Coords points="928,1282 944,1285 944,1233 928,1230"/>
+        <Baseline points="928,1265 944,1268"/>
+      </TextLine>
+      <TextLine id="r2l3" custom="readingOrder {index:2;}">
+        <Coords points="1043,1276 1086,1282 1086,1252 1043,1246"/>
+        <Baseline points="1043,1266 1086,1272"/>
+      </TextLine>
+      <TextLine id="r2l4" custom="readingOrder {index:3;}">
+        <Coords points="1004,1378 1033,1382 1062,1379 1092,1370 1092,1318 1062,1327 1033,1330 1004,1326"/>
+        <Baseline points="1004,1361 1033,1365 1062,1362 1092,1353"/>
+      </TextLine>
+      <TextLine id="r2l5" custom="readingOrder {index:4;}">
+        <Coords points="698,1486 723,1498 749,1508 775,1515 800,1520 826,1524 852,1525 877,1526 903,1526 929,1525 954,1523 980,1522 1006,1521 1032,1520 1032,1468 1006,1469 980,1470 954,1471 929,1473 903,1474 877,1474 852,1473 826,1472 800,1468 775,1463 749,1456 723,1446 698,1434"/>
+        <Baseline points="698,1469 723,1481 749,1491 775,1498 800,1503 826,1507 852,1508 877,1509 903,1509 929,1508 954,1506 980,1505 1006,1504 1032,1503"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

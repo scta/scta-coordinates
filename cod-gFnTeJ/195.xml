@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Gundram Leifert/gundram.leifert@planet-ai.de:name=cod-MkL9py-m2(htr_id=30048)::::v=2.6.7
+prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=de.uros.citlab.module.baseline2polygon.B2PSeamMultiOriented:v=2.6.7
+prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.6.7
+Transkribus</Creator>
+    <Created>2021-11-01T23:12:27.712+01:00</Created>
+    <LastChange>2021-12-17T01:23:49.524+01:00</LastChange>
+  </Metadata>
+  <Page imageFilename="210.jpg" imageWidth="2468" imageHeight="3999">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1649956564793" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="region_1637528359124_4220"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="region_1637528359124_4220" custom="readingOrder {index:0;}">
+      <Coords points="198,3594 198,3695 2212,3695 2212,3594"/>
+      <TextLine id="line_1637528359136_4223" custom="readingOrder {index:0;}">
+        <Coords points="189,3783 2007,3790 2227,3726 2218,3371 1570,3612 896,3458 383,3571 181,3458"/>
+        <Baseline points="199,3690 2212,3639"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

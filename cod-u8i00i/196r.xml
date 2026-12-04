@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>prov=University of Rostock/Institute of Mathematics/CITlab|PLANET AI GmbH/Tobias Gruening/tobias.gruening@planet-ai.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.6.6
+Transkribus</Creator>
+    <Created>2020-05-27T09:54:19.098+02:00</Created>
+    <LastChange>2021-05-13T13:41:11.485+02:00</LastChange>
+  </Metadata>
+  <Page imageFilename="00000033.jpg" imageWidth="1954" imageHeight="2672">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1622471741151" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="region_1620905919788_148"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="region_1620905919788_148" custom="readingOrder {index:0;}">
+      <Coords points="267,132 1420,132 1405,2494 252,2494"/>
+      <TextLine id="line_1620905973723_160" custom="readingOrder {index:0;}">
+        <Coords points="303,134 1408,140 1422,1289 317,1283"/>
+        <Baseline points="317,1278 1422,1284"/>
+      </TextLine>
+      <TextLine id="line_1620906003232_168" custom="readingOrder {index:1;}">
+        <Coords points="260,1282 1411,1288 1425,2493 274,2487"/>
+        <Baseline points="274,2482 1425,2488"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

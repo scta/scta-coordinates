@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>Transkribus</Creator>
+    <Created>2023-05-12T13:22:33.210+02:00</Created>
+    <LastChange>2023-05-12T13:32:30.299+02:00</LastChange>
+  </Metadata>
+  <Page imageFilename="00003.jpg" imageWidth="2065" imageHeight="2708">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1684630697525" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="tr_1"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="tr_1" custom="readingOrder {index:0;}">
+      <Coords points="606,562 1454,562 1454,2670 606,2670"/>
+      <TextLine id="tr_1_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="698,620 704,620 749,614 794,605 838,593 883,581 928,573 973,570 1018,567 1062,567 1107,567 1152,573 1197,581 1242,590 1286,602 1331,608 1331,658 1286,652 1242,640 1197,631 1152,623 1107,617 1062,617 1018,617 973,620 928,623 883,631 838,643 794,655 749,664 704,670 698,670"/>
+        <Baseline points="698,665 704,665 749,659 794,650 838,638 883,626 928,618 973,615 1018,612 1062,612 1107,612 1152,618 1197,626 1242,635 1286,647 1331,653"/>
+      </TextLine>
+      <TextLine id="tr_1_tl_2" custom="readingOrder {index:1;}">
+        <Coords points="919,2003 958,2003 1003,2006 1047,2000 1092,1994 1137,1988 1182,1982 1227,1973 1271,1961 1316,1952 1316,2002 1271,2011 1227,2023 1182,2032 1137,2038 1092,2044 1047,2050 1003,2056 958,2053 919,2053"/>
+        <Baseline points="919,2048 958,2048 1003,2051 1047,2045 1092,2039 1137,2033 1182,2027 1227,2018 1271,2006 1316,1997"/>
+      </TextLine>
+      <TextLine id="tr_1_tl_3" custom="readingOrder {index:2;}">
+        <Coords points="606,2615 650,2612 695,2615 740,2612 785,2612 830,2612 874,2609 919,2612 964,2612 1009,2612 1053,2612 1098,2615 1143,2612 1188,2612 1233,2612 1277,2609 1322,2612 1367,2612 1412,2612 1454,2615 1454,2665 1412,2662 1367,2662 1322,2662 1277,2659 1233,2662 1188,2662 1143,2662 1098,2665 1053,2662 1009,2662 964,2662 919,2662 874,2659 830,2662 785,2662 740,2662 695,2665 650,2662 606,2665"/>
+        <Baseline points="606,2660 650,2657 695,2660 740,2657 785,2657 830,2657 874,2654 919,2657 964,2657 1009,2657 1053,2657 1098,2660 1143,2657 1188,2657 1233,2657 1277,2654 1322,2657 1367,2657 1412,2657 1454,2660"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>
