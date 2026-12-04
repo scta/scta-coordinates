@@ -28,7 +28,9 @@ cod-j88c01/
   depends on their form.
 - **Page ids** are the file names, exactly the surface ids of the codex's description file (CDF) in
   [scta-codices](https://github.com/scta/scta-codices) and the TEI's `<pb n>` (a folio is `6r` here,
-  `6-r` in the TEI). A page with no file has no coordinates yet (e.g. a blank page).
+  `6-r` in the TEI). A page with no file has no coordinates yet (e.g. a blank page), or was segmented but
+  is not (yet) a surface of the CDF: mostly front matter and paratext (flyleaves `f0`…, trailing pages),
+  left out at export and listed in the codex's `export.json` under `skipped`.
 - **Page order, canvases and image URLs** are not here: the CDF is their one source.
 
 ## How the coordinates join the text

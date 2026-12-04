@@ -28,7 +28,9 @@ without changing any geometry:
   gets that point twice ("x,y x,y");
 - an empty Baseline (points="") is removed (Baseline is optional);
 - a reading-order entry without regionRef (Transkribus leaves one on a page
-  with no regions) is removed, and so is a group or <ReadingOrder> left empty.
+  with no regions) is removed, and so is a group or <ReadingOrder> left empty;
+- a region with an empty Coords and no TextLine (nothing to number, nothing to
+  draw) is removed, with any reading-order entry pointing at it.
 
 A TextLine with an empty Coords (points="", no outline) is kept as it is: it
 is usually a stray line that the TEI generated from the page also has an <lb>
@@ -49,6 +51,12 @@ that differs from what was last exported was changed in this repo (a fix made
 by PR): the export then writes nothing for that codex and lists the files,
 unless --force. Pages here but no longer in the raw folder are reported, not
 deleted. export.json is rewritten only when a file changes.
+
+--only-surfaces DIR exports only the pages that are surfaces of the codex's CDF
+in DIR (a local scta-codices) and lists the others in export.json ("skipped").
+The pages a CDF leaves out are mostly front matter and paratext (flyleaves
+f0..., trailing pages) that nothing links to yet; a page added to the CDF later
+is exported by running the export again.
 """
 import argparse
 import datetime
@@ -86,6 +94,14 @@ def clean(path):
     return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(tree, encoding="UTF-8", pretty_print=True)
 
 
+def _empty_region(el):
+    """A region with an empty outline and no TextLine (and no nested region)."""
+    kids = [ET.QName(c).localname for c in el if isinstance(c.tag, str)]
+    coords = next((c for c in el if isinstance(c.tag, str) and ET.QName(c).localname == "Coords"), None)
+    return (coords is not None and not (coords.get("points") or "").strip()
+            and "TextLine" not in kids and not any(k.endswith("Region") for k in kids))
+
+
 def normalize(tree):
     """Make the file valid PAGE without changing geometry: ids valid XML ids (prefix ID_PREFIX,
     references too), negative coordinates 0, one-point lists doubled, empty Baselines and dangling
@@ -104,10 +120,16 @@ def normalize(tree):
                 el.set(attr, renamed[v])
         if ET.QName(el).localname in ("Coords", "Baseline") and "-" in (el.get("points") or ""):
             el.set("points", NEGATIVE.sub("0", el.get("points")))
+    empty_regions = {el.get("id") for el in list(tree.iter())
+                     if isinstance(el.tag, str) and ET.QName(el).localname.endswith("Region")
+                     and _empty_region(el) and el.getparent().remove(el) is None}
     for el in list(tree.iter()):
         if not isinstance(el.tag, str):
             continue
         name = ET.QName(el).localname
+        if name in REFS and el.get("regionRef") in empty_regions:
+            el.getparent().remove(el)                    # pointing at a removed empty region
+            continue
         points = (el.get("points") or "").strip()
         if name in ("Coords", "Baseline") and ONE_POINT.fullmatch(points):
             el.set("points", f"{points} {points}")      # one point: the same point twice
@@ -135,8 +157,19 @@ def raw_export_info(raw_codex):
     return info
 
 
-def export(codex, raw, force=False, dry_run=False):
-    """Export one codex. Returns True if it was exported (or would be), False if refused."""
+def cdf_surfaces(codex, codices_dir):
+    """The page ids of the codex's surfaces in its CDF (as check.py reads them), or None if there is no CDF."""
+    path = codices_dir / f"{codex}.xml"
+    if not path.is_file():
+        return None
+    prefix = codex + "/"
+    return {el.text.strip()[len(prefix):] for el in ET.parse(str(path)).iterfind("surfaces/surface/shortid")
+            if el.text and el.text.strip().startswith(prefix)}
+
+
+def export(codex, raw, force=False, dry_run=False, only_surfaces=None):
+    """Export one codex. Returns True if it was exported (or would be), False if refused.
+    only_surfaces: a scta-codices folder; export only the pages that are surfaces of the codex's CDF."""
     src = raw / codex / "page"
     if not src.is_dir():
         print(f"{codex}: no page folder at {src}", file=sys.stderr)
@@ -146,7 +179,19 @@ def export(codex, raw, force=False, dry_run=False):
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     recorded = manifest.get("files", {})
 
-    new = {f.name: clean(f) for f in sorted(src.glob("*.xml"))}
+    pages = sorted(src.glob("*.xml"))
+    skipped = []
+    if only_surfaces is not None:
+        surfaces = cdf_surfaces(codex, only_surfaces)
+        if surfaces is None:
+            print(f"{codex}: no CDF in {only_surfaces}", file=sys.stderr)
+            return False
+        skipped = [f.stem for f in pages if f.stem not in surfaces]
+        pages = [f for f in pages if f.stem in surfaces]
+        if skipped:
+            print(f"{codex}: {len(skipped)} pages not surfaces of the CDF, skipped: {', '.join(skipped[:8])}"
+                  + (" ..." if len(skipped) > 8 else ""))
+    new = {f.name: clean(f) for f in pages}
     changed_here, to_write = [], []
     for name, data in new.items():
         target = out / name
@@ -181,6 +226,7 @@ def export(codex, raw, force=False, dry_run=False):
         "exported": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "source": f"{codex}/page in the raw coordinates folder",
         "raw_export": raw_export_info(raw / codex),
+        **({"skipped": {"reason": "not surfaces of the CDF", "pages": skipped}} if skipped else {}),
         "files": {name: sha(data) for name, data in new.items()}
         | {name: recorded[name] for name in only_here if name in recorded},
     }
@@ -195,8 +241,10 @@ def main():
                     help=f"the raw coordinates folder (default {DEFAULT_RAW})")
     ap.add_argument("--force", action="store_true", help="replace files changed in this repo")
     ap.add_argument("--dry-run", action="store_true", help="report, write nothing")
+    ap.add_argument("--only-surfaces", type=Path, metavar="CODICES_DIR",
+                    help="export only the pages that are surfaces of the codex's CDF in this scta-codices folder")
     a = ap.parse_args()
-    ok = [export(c, a.raw.resolve(), a.force, a.dry_run) for c in a.codex]
+    ok = [export(c, a.raw.resolve(), a.force, a.dry_run, a.only_surfaces) for c in a.codex]
     sys.exit(0 if all(ok) else 1)
 
 
