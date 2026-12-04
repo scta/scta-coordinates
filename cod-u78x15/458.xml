@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>kraken 5.3.0, md_cod-u78x_v1.mlmodel_0.mlmodel (fine-tuned CATMuS-Print Large)</Creator>
+    <Created>2026-11-14T01:00:19.470475+00:00</Created>
+    <LastChange>2026-11-14T01:00:19.470475+00:00</LastChange>
+  </Metadata>
+  <Page imageFilename="458.jpg" imageWidth="2465" imageHeight="3850">
+    <TextRegion id="r1" custom="structure {type:text;}">
+      <Coords points="264,304 1326,304 1326,629 264,629"/>
+      <TextLine id="r1l1" custom="structure {type:default;}">
+        <Coords points="298,331 1283,323 1283,373 298,381"/>
+        <Baseline points="298,376 1283,368"/>
+      </TextLine>
+      <TextLine id="r1l2" custom="structure {type:default;}">
+        <Coords points="289,396 1288,396 1288,446 289,446"/>
+        <Baseline points="289,441 1288,441"/>
+      </TextLine>
+      <TextLine id="r1l3" custom="structure {type:default;}">
+        <Coords points="298,477 1288,473 1288,523 298,527"/>
+        <Baseline points="298,522 1288,518"/>
+      </TextLine>
+      <TextLine id="r1l4" custom="structure {type:default;}">
+        <Coords points="294,550 1288,550 1288,600 294,600"/>
+        <Baseline points="294,595 1288,595"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion id="r2" custom="structure {type:text;}">
+      <Coords points="1326,304 2393,304 2393,625 1326,625"/>
+      <TextLine id="r2l1" custom="structure {type:default;}">
+        <Coords points="1360,319 2341,323 2341,373 1360,369"/>
+        <Baseline points="1360,364 2341,368"/>
+      </TextLine>
+      <TextLine id="r2l2" custom="structure {type:default;}">
+        <Coords points="1356,404 2341,409 2341,459 1356,454"/>
+        <Baseline points="1356,449 2341,454"/>
+      </TextLine>
+      <TextLine id="r2l3" custom="structure {type:default;}">
+        <Coords points="1352,473 2354,481 2354,531 1352,523"/>
+        <Baseline points="1352,518 2354,526"/>
+      </TextLine>
+      <TextLine id="r2l4" custom="structure {type:default;}">
+        <Coords points="1365,546 2080,550 2080,600 1365,596"/>
+        <Baseline points="1365,591 2080,595"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>
