@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>kraken 5.3.0</Creator>
+    <Created>2026-02-06T13:39:41</Created>
+    <LastChange>2026-02-06T13:39:41</LastChange>
+    <Comments/>
+  </Metadata>
+  <Page imageFilename="/Users/jcwitt/Documents/research/manuscripts/pl202/004.jpg" imageWidth="4042" imageHeight="6334">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1770599632178" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="ac08c954-136d-44b2-8a35-f12b20c86d5d"/>
+        <RegionRefIndexed index="1" regionRef="r2"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="ac08c954-136d-44b2-8a35-f12b20c86d5d" custom="readingOrder {index:0;} structure {type:column;}">
+      <Coords points="0,0 4038,0 4038,6330 0,6330"/>
+      <TextLine id="l1" custom="readingOrder {index:0;} structure {type:h3-article;}">
+        <Coords points="204,3128 172,3128 172,3086 102,3086 102,3128 102,3142 200,3142 204,3135 218,3135 221,3131 221,3128 204,3128"/>
+        <Baseline points="102,3128 221,3131"/>
+      </TextLine>
+      <TextLine id="a1ad2c7c-32aa-4b2f-bbce-550b5419dd3b" custom="readingOrder {index:1;} structure {type:default;}">
+        <Coords points="239,3128 204,3121 204,3131 207,3145 482,3145 492,3145 496,3138 492,3093 239,3086 239,3128"/>
+        <Baseline points="204,3131 496,3138"/>
+      </TextLine>
+      <TextLine id="dd906600-3ddf-4a9d-be7d-c41877067203" custom="readingOrder {index:2;} structure {type:begin-paragraph;}">
+        <Coords points="461,3022 471,3152 471,3163 545,3163 549,3149 492,2245 436,2280 461,3022"/>
+        <Baseline points="471,3152 549,3149"/>
+      </TextLine>
+      <TextLine id="l4" custom="readingOrder {index:3;} structure {type:begin-article;}">
+        <Coords points="496,5950 496,5964 823,5964 827,5953 827,5908 496,5904 496,5950"/>
+        <Baseline points="496,5950 827,5953"/>
+      </TextLine>
+      <TextLine id="ed4a7940-dc9b-4aa1-af2b-c4cd9487908a" custom="readingOrder {index:4;} structure {type:default;}">
+        <Coords points="820,5953 785,5953 749,5953 714,5953 714,5975 711,5985 1436,6010 1443,6006 1443,5964 820,5932 820,5953"/>
+        <Baseline points="714,5975 1151,6006 1443,6006"/>
+      </TextLine>
+      <TextLine id="cde34f1a-a310-4085-8ef8-f265bb49b1d2" custom="readingOrder {index:5;} structure {type:begin-article;}">
+        <Coords points="1584,5109 1587,5123 1855,5123 1859,5116 1855,5070 1584,5063 1584,5109"/>
+        <Baseline points="1584,5109 1859,5116"/>
+      </TextLine>
+      <TextLine id="l7" custom="readingOrder {index:6;} structure {type:default;}">
+        <Coords points="1859,5116 1823,5116 1788,5116 1753,5116 1718,5112 1682,5112 1686,5134 1686,5144 1859,5144 1862,5137 1897,5137 1901,5137 1901,5130 1890,5063 1855,5063 1859,5116"/>
+        <Baseline points="1686,5134 1901,5130"/>
+      </TextLine>
+      <TextLine id="l8" custom="readingOrder {index:7;} structure {type:begin-paragraph;}">
+        <Coords points="1876,5134 1844,5134 1844,5144 1844,5148 2101,5148 2101,5137 2091,4908 2038,4908 2035,4908 2031,4908 2028,4908 2028,4912 1890,5056 1873,5056 1876,5134"/>
+        <Baseline points="1844,5144 2101,5137"/>
+      </TextLine>
+      <TextLine id="l9" custom="readingOrder {index:8;} structure {type:begin-article;}">
+        <Coords points="1844,5971 1844,5982 2123,5992 2161,5989 2161,5932 1844,5929 1844,5971"/>
+        <Baseline points="1844,5971 2161,5989"/>
+      </TextLine>
+      <TextLine id="l10" custom="readingOrder {index:9;} structure {type:default;}">
+        <Coords points="2144,5989 2109,5989 2073,5985 2073,6003 2073,6013 2330,6017 2387,6013 2383,5971 2144,5960 2144,5989"/>
+        <Baseline points="2073,6003 2387,6013"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion id="r2" custom="readingOrder {index:1;} structure {type:footnote;}">
+      <Coords points="3915,6193 4038,6193 4038,6288 3915,6288"/>
+    </TextRegion>
+  </Page>
+</PcGts>
