@@ -20,10 +20,12 @@ cod-j88c01/
 - **No text.** The files are PAGE XML with the OCR text (`<TextEquiv>`), word boxes (`<Word>`) and
   Transkribus metadata removed. Everything else is as segmented: regions, lines, ids, outlines,
   baselines, reading order, the image's file name and size (`<Page imageWidth imageHeight>`, the size the
-  coordinates are measured in), and who made the segmentation (`<Metadata>`). Two fixes make every file
-  valid PAGE: an id that is not a valid XML id (kraken and Transkribus write UUIDs, which may start with a
-  digit) gets the prefix `id-` (its `regionRef`s too), and a negative coordinate becomes 0. Ids are not
-  part of the join, so nothing depends on their form.
+  coordinates are measured in), and who made the segmentation (`<Metadata>`). A few fixes make every file
+  valid PAGE without changing any geometry: an id that is not a valid XML id (kraken and Transkribus write
+  UUIDs, which may start with a digit) gets the prefix `id-` (its `regionRef`s too), a negative coordinate
+  becomes 0, a one-point outline or baseline (`x,y`) gets its point twice, and an empty baseline or a
+  reading-order entry that points at no region is removed. Ids are not part of the join, so nothing
+  depends on their form.
 - **Page ids** are the file names, exactly the surface ids of the codex's description file (CDF) in
   [scta-codices](https://github.com/scta/scta-codices) and the TEI's `<pb n>` (a folio is `6r` here,
   `6-r` in the TEI). A page with no file has no coordinates yet (e.g. a blank page).

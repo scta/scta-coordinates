@@ -15,14 +15,24 @@ Coords, Baseline, reading order, the image's file name and size on <Page>, and
 <Metadata> (Creator, Created, LastChange, Comments). The output is
 pretty-printed, so the same input always gives the same bytes.
 
-Two fixes make every file valid against the PAGE schema (checked in CI):
+These fixes make every file valid against the PAGE schema (checked in CI),
+without changing any geometry:
 - an id that is not a valid XML id (kraken and Transkribus write UUIDs, which
   may start with a digit) gets the prefix "id-", and so does every reference
   to it (regionRef in the reading order), e.g. 5de464a3-... -> id-5de464a3-...;
   ids are not part of the join (lines are matched by page and number), so
   nothing depends on their form;
 - a negative coordinate in Coords or Baseline (a point just outside the image)
-  becomes 0.
+  becomes 0;
+- a Coords or Baseline of one point ("x,y", the schema wants two or more)
+  gets that point twice ("x,y x,y");
+- an empty Baseline (points="") is removed (Baseline is optional);
+- a reading-order entry without regionRef (Transkribus leaves one on a page
+  with no regions) is removed, and so is a group or <ReadingOrder> left empty.
+
+A TextLine with an empty Coords (points="", no outline) is kept as it is: it
+still counts in the line numbering, and the file stays invalid until someone
+draws its outline.
 
 The page id (the file name) is kept exactly: it is the surface id in the
 codex's CDF (scta-codices) and the TEI's <pb n> (folio 6r here, 6-r in the TEI).
@@ -55,6 +65,9 @@ DROP = {"TextEquiv", "Word", "TranskribusMetadata"}
 ID_PREFIX = "id-"
 NCNAME_START = re.compile(r"[A-Za-z_\u00C0-\uFFFF]")
 NEGATIVE = re.compile(r"(?<![0-9])-[0-9]+")
+ONE_POINT = re.compile(r"[0-9]+,[0-9]+")
+REFS = ("RegionRef", "RegionRefIndexed")
+GROUPS = ("OrderedGroup", "UnorderedGroup", "OrderedGroupIndexed", "UnorderedGroupIndexed", "ReadingOrder")
 
 
 def sha(data):
@@ -73,7 +86,9 @@ def clean(path):
 
 
 def normalize(tree):
-    """Make ids valid XML ids (prefix ID_PREFIX, references too) and clamp negative coordinates to 0."""
+    """Make the file valid PAGE without changing geometry: ids valid XML ids (prefix ID_PREFIX,
+    references too), negative coordinates 0, one-point lists doubled, empty Baselines and dangling
+    reading-order entries (and groups left empty) removed."""
     ids = {el.get("id") for el in tree.iter() if isinstance(el.tag, str) and el.get("id")}
     renamed = {i: ID_PREFIX + i for i in ids if not NCNAME_START.match(i)}
     clash = set(renamed.values()) & ids
@@ -88,6 +103,21 @@ def normalize(tree):
                 el.set(attr, renamed[v])
         if ET.QName(el).localname in ("Coords", "Baseline") and "-" in (el.get("points") or ""):
             el.set("points", NEGATIVE.sub("0", el.get("points")))
+    for el in list(tree.iter()):
+        if not isinstance(el.tag, str):
+            continue
+        name = ET.QName(el).localname
+        points = (el.get("points") or "").strip()
+        if name in ("Coords", "Baseline") and ONE_POINT.fullmatch(points):
+            el.set("points", f"{points} {points}")      # one point: the same point twice
+        elif name == "Baseline" and not points:
+            el.getparent().remove(el)                    # an empty Baseline (it is optional)
+        elif name in REFS and not el.get("regionRef"):
+            el.getparent().remove(el)                    # a reading-order entry pointing at nothing
+    for group in reversed([el for el in tree.iter() if isinstance(el.tag, str)
+                           and ET.QName(el).localname in GROUPS]):
+        if not any(isinstance(c.tag, str) and ET.QName(c).localname in GROUPS + REFS for c in group):
+            group.getparent().remove(group)              # a group (or reading order) left empty
 
 
 def raw_export_info(raw_codex):
