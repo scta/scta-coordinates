@@ -15,6 +15,15 @@ Coords, Baseline, reading order, the image's file name and size on <Page>, and
 <Metadata> (Creator, Created, LastChange, Comments). The output is
 pretty-printed, so the same input always gives the same bytes.
 
+Two fixes make every file valid against the PAGE schema (checked in CI):
+- an id that is not a valid XML id (kraken and Transkribus write UUIDs, which
+  may start with a digit) gets the prefix "id-", and so does every reference
+  to it (regionRef in the reading order), e.g. 5de464a3-... -> id-5de464a3-...;
+  ids are not part of the join (lines are matched by page and number), so
+  nothing depends on their form;
+- a negative coordinate in Coords or Baseline (a point just outside the image)
+  becomes 0.
+
 The page id (the file name) is kept exactly: it is the surface id in the
 codex's CDF (scta-codices) and the TEI's <pb n> (folio 6r here, 6-r in the TEI).
 
@@ -34,6 +43,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -42,6 +52,9 @@ from lxml import etree as ET
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_RAW = REPO.parent / "scta-coordinates-raw"
 DROP = {"TextEquiv", "Word", "TranskribusMetadata"}
+ID_PREFIX = "id-"
+NCNAME_START = re.compile(r"[A-Za-z_\u00C0-\uFFFF]")
+NEGATIVE = re.compile(r"(?<![0-9])-[0-9]+")
 
 
 def sha(data):
@@ -55,7 +68,26 @@ def clean(path):
     for el in list(tree.iter()):
         if isinstance(el.tag, str) and ET.QName(el).localname in DROP:
             el.getparent().remove(el)
+    normalize(tree)
     return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(tree, encoding="UTF-8", pretty_print=True)
+
+
+def normalize(tree):
+    """Make ids valid XML ids (prefix ID_PREFIX, references too) and clamp negative coordinates to 0."""
+    ids = {el.get("id") for el in tree.iter() if isinstance(el.tag, str) and el.get("id")}
+    renamed = {i: ID_PREFIX + i for i in ids if not NCNAME_START.match(i)}
+    clash = set(renamed.values()) & ids
+    if clash:
+        raise ValueError(f"{tree.docinfo.URL}: prefixed id already exists: {sorted(clash)[:3]}")
+    for el in tree.iter():
+        if not isinstance(el.tag, str):
+            continue
+        for attr in ("id", "regionRef"):
+            v = el.get(attr)
+            if v in renamed:
+                el.set(attr, renamed[v])
+        if ET.QName(el).localname in ("Coords", "Baseline") and "-" in (el.get("points") or ""):
+            el.set("points", NEGATIVE.sub("0", el.get("points")))
 
 
 def raw_export_info(raw_codex):

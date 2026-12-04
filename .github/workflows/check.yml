@@ -14,5 +14,5 @@ jobs:
           python-version: "3.12"
       - run: pip install lxml
       - name: PAGE schema
-        run: curl -fsSL -o pagecontent.xsd https://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd
+        run: curl -fsSL -o pagecontent.xsd https://raw.githubusercontent.com/PRImA-Research-Lab/PAGE-XML/master/PAGE-release/gts/pagecontent/2013-07-15/pagecontent.xsd
       - run: python scripts/check.py --xsd pagecontent.xsd
