@@ -15,19 +15,10 @@
   <Page imageFilename="20.jpg" imageWidth="2090" imageHeight="3101">
     <ReadingOrder>
       <OrderedGroup id="ro_1594678166271" caption="Regions reading order">
-        <RegionRefIndexed index="0" regionRef="r_2_1"/>
-        <RegionRefIndexed index="1" regionRef="r_3_1"/>
-        <RegionRefIndexed index="2" regionRef="r_3_2"/>
+        <RegionRefIndexed index="0" regionRef="r_3_1"/>
+        <RegionRefIndexed index="1" regionRef="r_3_2"/>
       </OrderedGroup>
     </ReadingOrder>
-    <TextRegion type="paragraph" id="r_2_1" custom="readingOrder {index:0;}">
-      <Coords points="785,326 1316,326 1316,358 785,358"/>
-      <TextLine id="tl_2" primaryLanguage="English" custom="readingOrder {index:0;}">
-        <Coords points="786,327 1315,327 1315,357 786,357"/>
-        <Baseline points="786,357 967,355 1040,355 1315,354"/>
-        <TextStyle fontFamily="Times New Roman" fontSize="7.0"/>
-      </TextLine>
-    </TextRegion>
     <TextRegion type="paragraph" id="r_3_1" custom="readingOrder {index:1;}">
       <Coords points="307,424 1794,424 1794,657 307,657"/>
       <TextLine id="tl_3" primaryLanguage="English" custom="readingOrder {index:0;}">
