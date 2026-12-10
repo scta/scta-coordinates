@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>Transkribus</Creator>
+    <Created>2023-12-31T08:23:53.386-05:00</Created>
+    <LastChange>2024-01-02T14:15:18.018+01:00</LastChange>
+  </Metadata>
+  <Page imageFilename="Dn_Guillelmi_Estii_1696_In_quatuor_libros_Sen-0635.jpg" imageWidth="3022" imageHeight="4468">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1705892466050" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="tr_1"/>
+        <RegionRefIndexed index="1" regionRef="tr_2"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion orientation="0.0" id="tr_1" custom="readingOrder {index:0;}">
+      <Coords points="1892,4365 1892,4467 1963,4467 1963,4365"/>
+      <TextLine id="tr_1_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="1892,4467 1927,4467 1963,4467 1963,4365 1927,4365 1892,4365"/>
+        <Baseline points="1892,4465 1927,4465 1963,4465"/>
+      </TextLine>
+    </TextRegion>
+    <TextRegion orientation="0.0" id="tr_2" custom="readingOrder {index:1;}">
+      <Coords points="2232,4290 2232,4452 2432,4452 2432,4290"/>
+      <TextLine id="tr_2_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="2232,4446 2257,4446 2282,4445 2307,4442 2332,4440 2357,4440 2382,4440 2407,4440 2432,4452 2432,4302 2407,4290 2382,4290 2357,4290 2332,4290 2307,4292 2282,4295 2257,4296 2232,4296"/>
+        <Baseline points="2232,4396 2257,4396 2282,4395 2307,4392 2332,4390 2357,4390 2382,4390 2407,4390 2432,4402"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>Transkribus</Creator>
+    <Created>2023-12-31T08:23:53.374-05:00</Created>
+    <LastChange>2024-01-02T14:15:08.343+01:00</LastChange>
+  </Metadata>
+  <Page imageFilename="Dn_Guillelmi_Estii_1696_In_quatuor_libros_Sen-0633.jpg" imageWidth="2744" imageHeight="4530">
+    <ReadingOrder>
+      <OrderedGroup id="ro_1705892466011" caption="Regions reading order">
+        <RegionRefIndexed index="0" regionRef="tr_1"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="tr_1" custom="readingOrder {index:0;}">
+      <Coords points="2032,4402 2124,4402 2124,4462 2032,4462"/>
+      <TextLine id="tr_1_tl_1" custom="readingOrder {index:0;}">
+        <Coords points="2032,4407 2076,4407 2121,4407 2124,4407 2124,4457 2121,4457 2076,4457 2032,4457"/>
+        <Baseline points="2032,4452 2076,4452 2121,4452 2124,4452"/>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>
