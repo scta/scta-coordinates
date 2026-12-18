@@ -30,7 +30,14 @@ without changing any geometry:
 - a reading-order entry without regionRef (Transkribus leaves one on a page
   with no regions) is removed, and so is a group or <ReadingOrder> left empty;
 - a region with an empty Coords and no TextLine (nothing to number, nothing to
-  draw) is removed, with any reading-order entry pointing at it.
+  draw) is removed, with any reading-order entry pointing at it;
+- a file in the PAGE 2019-07-15 namespace (kraken's own output) is written in
+  the 2013-07-15 one, like every other file here: only the namespace and
+  schemaLocation change, since what is left after the cleaning has the same
+  form in both;
+- a <TableCell> (a Transkribus extension, in no PAGE schema) without any
+  TextLine is removed; its <TableRegion> and that region's outline stay. A
+  cell with lines is left, for check.py to report: removing it would lose them.
 
 A TextLine with an empty Coords (points="", no outline) is kept as it is: it
 is usually a stray line that the TEI generated from the page also has an <lb>
@@ -76,6 +83,8 @@ NCNAME_START = re.compile(r"[A-Za-z_\u00C0-\uFFFF]")
 NEGATIVE = re.compile(r"(?<![0-9])-[0-9]+")
 ONE_POINT = re.compile(r"[0-9]+,[0-9]+")
 REFS = ("RegionRef", "RegionRefIndexed")
+PAGE_2013 = "http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15"
+PAGE_2019 = "http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"
 GROUPS = ("OrderedGroup", "UnorderedGroup", "OrderedGroupIndexed", "UnorderedGroupIndexed", "ReadingOrder")
 
 
@@ -91,7 +100,10 @@ def clean(path):
         if isinstance(el.tag, str) and ET.QName(el).localname in DROP:
             el.getparent().remove(el)
     normalize(tree)
-    return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(tree, encoding="UTF-8", pretty_print=True)
+    data = ET.tostring(tree, encoding="UTF-8", pretty_print=True)
+    if ET.QName(tree.getroot()).namespace == PAGE_2019:
+        data = data.replace(PAGE_2019.encode(), PAGE_2013.encode())
+    return b'<?xml version="1.0" encoding="UTF-8"?>\n' + data
 
 
 def _empty_region(el):
@@ -104,8 +116,8 @@ def _empty_region(el):
 
 def normalize(tree):
     """Make the file valid PAGE without changing geometry: ids valid XML ids (prefix ID_PREFIX,
-    references too), negative coordinates 0, one-point lists doubled, empty Baselines and dangling
-    reading-order entries (and groups left empty) removed."""
+    references too), negative coordinates 0, one-point lists doubled, empty Baselines, dangling
+    reading-order entries (and groups left empty) and TableCells without lines removed."""
     ids = {el.get("id") for el in tree.iter() if isinstance(el.tag, str) and el.get("id")}
     renamed = {i: ID_PREFIX + i for i in ids if not NCNAME_START.match(i)}
     clash = set(renamed.values()) & ids
@@ -129,6 +141,10 @@ def normalize(tree):
         name = ET.QName(el).localname
         if name in REFS and el.get("regionRef") in empty_regions:
             el.getparent().remove(el)                    # pointing at a removed empty region
+            continue
+        if name == "TableCell" and not any(isinstance(d.tag, str) and ET.QName(d).localname == "TextLine"
+                                           for d in el.iter()):
+            el.getparent().remove(el)                    # a Transkribus table cell, with no lines in it
             continue
         points = (el.get("points") or "").strip()
         if name in ("Coords", "Baseline") and ONE_POINT.fullmatch(points):

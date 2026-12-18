@@ -23,8 +23,10 @@ cod-j88c01/
   coordinates are measured in), and who made the segmentation (`<Metadata>`). A few fixes make every file
   valid PAGE without changing any geometry: an id that is not a valid XML id (kraken and Transkribus write
   UUIDs, which may start with a digit) gets the prefix `id-` (its `regionRef`s too), a negative coordinate
-  becomes 0, a one-point outline or baseline (`x,y`) gets its point twice, and an empty baseline or a
-  reading-order entry that points at no region is removed. Ids are not part of the join, so nothing
+  becomes 0, a one-point outline or baseline (`x,y`) gets its point twice, an empty baseline or a
+  reading-order entry that points at no region is removed, a file in the PAGE 2019-07-15 namespace (kraken)
+  is written in the 2013-07-15 one, and a Transkribus `<TableCell>` with no lines in it is removed (its
+  `<TableRegion>` stays). Ids are not part of the join, so nothing
   depends on their form.
 - **Page ids** are the file names, exactly the surface ids of the codex's description file (CDF) in
   [scta-codices](https://github.com/scta/scta-codices) and the TEI's `<pb n>` (a folio is `6r` here,
